@@ -1,0 +1,14 @@
+[project]
+name = "archive-dedupe"
+version = "0.1.0"
+description = "Find duplicate files by size and SHA-256 content hash."
+requires-python = ">=3.10"
+authors = [{ name = "oddyfrancisco" }]
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+dedupe = "dedupe.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dedupe*"]
