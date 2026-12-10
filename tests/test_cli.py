@@ -31,6 +31,13 @@ class ScanTest(unittest.TestCase):
         self.assertEqual(report.groups, [])
         self.assertTrue(report.errors)
 
+    def test_empty_directory_reports_zero(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = scan([Path(tmp)], min_bytes=1)
+        self.assertEqual(report.scanned_files, 0)
+        self.assertEqual(report.reclaimable_bytes, 0)
+        self.assertEqual(report.errors, [])
+
 
 class CliTest(unittest.TestCase):
     def test_json_output(self):
