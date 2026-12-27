@@ -64,4 +64,4 @@ The package uses only the Python standard library. Python 3.10 or newer is requi
 
 ## Limitations and license
 
-The scanner compares file contents, not metadata, and does not delete anything. Hard links can appear as duplicate paths. Permission errors are reported but do not stop the scan. Released under the MIT license.
+The scanner compares file contents, not metadata, and does not delete anything. Hard links can appear as duplicate paths. Permission errors are reported but do not stop the scan. Exit status is 0 on a clean scan and 1 when unreadable paths are recorded. Released under the MIT license.
